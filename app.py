@@ -18,6 +18,10 @@ st.set_page_config(
     layout="wide",
 )
 
+# uploader_key: 파일 업로더를 초기화할 때 key를 바꿔 강제 재렌더링
+if "uploader_key" not in st.session_state:
+    st.session_state["uploader_key"] = 0
+
 # ── 사이드바: 설정 ─────────────────────────────────────────────────────────────
 with st.sidebar:
     st.header("⚙️ 설정")
@@ -44,6 +48,7 @@ uploaded_files = st.file_uploader(
     "변환할 파일을 선택하거나 드래그앤드롭 하세요",
     type=["hwp", "hwpx"],
     accept_multiple_files=True,
+    key=f"uploader_{st.session_state['uploader_key']}",
 )
 
 if uploaded_files:
