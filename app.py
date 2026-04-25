@@ -22,6 +22,12 @@ st.set_page_config(
 if "uploader_key" not in st.session_state:
     st.session_state["uploader_key"] = 0
 
+
+def reset_app() -> None:
+    st.session_state["uploader_key"] += 1
+    st.session_state.pop("results", None)
+
+
 # ── 사이드바: 설정 ─────────────────────────────────────────────────────────────
 with st.sidebar:
     st.header("⚙️ 설정")
@@ -39,6 +45,11 @@ with st.sidebar:
 
     if opt_folder and not output_folder:
         st.warning("저장 폴더 경로를 위에 입력해 주세요.")
+
+    st.divider()
+    if st.button("🔄 초기화", use_container_width=True, key="reset_sidebar"):
+        reset_app()
+        st.rerun()
 
 # ── 메인 영역 ──────────────────────────────────────────────────────────────────
 st.title("📄 HWPX → MD 변환기")
@@ -88,6 +99,12 @@ if "results" in st.session_state:
     results: list[dict] = st.session_state["results"]
     success_list = [r for r in results if r["success"]]
     fail_list = [r for r in results if not r["success"]]
+
+    _, reset_col = st.columns([5, 1])
+    with reset_col:
+        if st.button("🔄 초기화", key="reset_results"):
+            reset_app()
+            st.rerun()
 
     # 요약 지표
     c1, c2, c3 = st.columns(3)
